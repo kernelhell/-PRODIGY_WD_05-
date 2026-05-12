@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyline Weather</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e8f94'/%3E%3Ccircle cx='24' cy='24' r='11' fill='%23f2b84b'/%3E%3Cpath d='M18 42h31a10 10 0 0 0-6-18 14 14 0 0 0-25 6 6 6 0 0 0 0 12z' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://api.open-meteo.com" />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="weather-workspace" aria-label="Weather lookup">
+        <div class="weather-visual" aria-hidden="true">
+          <div class="sky-orbit">
+            <div class="sun-core"></div>
+            <span class="cloud cloud-a"></span>
+            <span class="cloud cloud-b"></span>
+            <span class="rain rain-a"></span>
+            <span class="rain rain-b"></span>
+            <span class="rain rain-c"></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Current conditions</p>
+              <h1>Skyline Weather</h1>
+            </div>
+            <button class="icon-button" id="unitToggle" type="button" aria-label="Switch to Fahrenheit">
+              <span aria-hidden="true">°C</span>
+            </button>
+          </header>
+
+          <form class="search-form" id="searchForm">
+            <label class="visually-hidden" for="locationInput">Search for a city or postal code</label>
+            <input
+              id="locationInput"
+              name="location"
+              type="search"
+              autocomplete="off"
+              placeholder="Search city or postal code"
+              required
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="actions">
+            <button class="secondary-button" id="geoButton" type="button">
+              <span aria-hidden="true">⌖</span>
+              Use my location
+            </button>
+            <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+          </div>
+
+          <section class="current-weather" aria-live="polite">
+            <div class="condition-mark" id="conditionIcon" aria-hidden="true">--</div>
+            <div>
+              <p class="location-name" id="locationName">Choose a location</p>
+              <p class="condition-text" id="conditionText">Search or use location access to load the forecast.</p>
+              <p class="updated-time" id="updatedTime"></p>
+            </div>
+            <div class="temperature-block">
+              <span id="temperature">--</span>
+              <small id="temperatureUnit">°C</small>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="Weather details">
+            <article class="metric-card">
+              <span>Feels like</span>
+              <strong id="feelsLike">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Humidity</span>
+              <strong id="humidity">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Wind</span>
+              <strong id="wind">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Gusts</span>
+              <strong id="gusts">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Pressure</span>
+              <strong id="pressure">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>Cloud cover</span>
+              <strong id="cloudCover">--</strong>
+            </article>
+          </section>
+
+          <section class="forecast-strip" aria-label="Next hours forecast">
+            <div class="section-heading">
+              <h2>Next hours</h2>
+              <span id="timezoneLabel"></span>
+            </div>
+            <div class="hourly-list" id="hourlyList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
